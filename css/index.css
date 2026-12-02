@@ -650,3 +650,52 @@ footer .cookie-banner__link {
 [data-theme="colorblind"] #detalle-actividad div {
   color: #0f172a !important;
 }
+/* --- Carrusel de tarjetas (Actividades destacadas) --- */
+.activity-card .image {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 220px;
+}
+
+.activity-card .image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.activity-card .image img.activa {
+  opacity: 1;
+}
+
+.activity-card .carrusel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+
+.activity-card .carrusel-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.activity-card .carrusel-dots span.activa {
+  background: #ffffff;
+  transform: scale(1.25);
+}
