@@ -1,4 +1,4 @@
-const API_LOCAL_URL: string = "data/rutas.json";
+﻿const API_LOCAL_URL: string = "data/rutas.json";
 const RUTAS_STORAGE_FAV: string = "ecoruta_favoritos";
 const STORAGE_FILTRO_CAT: string = "ecoruta_filtro_categoria";
 const STORAGE_FILTRO_BUSQ: string = "ecoruta_filtro_busqueda";
@@ -62,10 +62,36 @@ function normalizarImagen(rutaImg: string): string {
   return rutaImg;
 }
 
+const GALERIAS_POR_CARPETA: Record<string, string[]> = {
+  Sendero: ["assets/imagenes/Sendero/sendero.jpg", "assets/imagenes/Sendero/sendero2.jpg", "assets/imagenes/Sendero/sendero3.jpg", "assets/imagenes/Sendero/sendero4.jpg"],
+  Museo: ["assets/imagenes/Museo/museo.jpg", "assets/imagenes/Museo/museo2.jpg", "assets/imagenes/Museo/museo3.jpg", "assets/imagenes/Museo/museo4.jpg"],
+  Feria: ["assets/imagenes/Feria/feria.jpg", "assets/imagenes/Feria/feria2.jpg", "assets/imagenes/Feria/feria3.jpg", "assets/imagenes/Feria/feria4.jpg"],
+  Feria_Pinto: ["assets/imagenes/Feria_Pinto/feria.jpg.jpg", "assets/imagenes/Feria_Pinto/feria2.jpg.jpg", "assets/imagenes/Feria_Pinto/feria3.jpg.jpg", "assets/imagenes/Feria_Pinto/feria4.jpg.jpg"],
+  Isla_Cautin: ["assets/imagenes/Isla_Cautin/Isla1.jpg", "assets/imagenes/Isla_Cautin/Isla2.jpg", "assets/imagenes/Isla_Cautin/Isla3.jpg", "assets/imagenes/Isla_Cautin/Isla4.jpg"],
+  Conguillio: ["assets/imagenes/Conguillio/Conguillio1.jpg", "assets/imagenes/Conguillio/Conguillio2.jpg", "assets/imagenes/Conguillio/Conguillio3.jpg", "assets/imagenes/Conguillio/Conguillio4.jpg"],
+  Villarrica: ["assets/imagenes/Villarrica/villarrica.jpg", "assets/imagenes/Villarrica/villarrica2.jpg", "assets/imagenes/Villarrica/villarrica3.jpg", "assets/imagenes/Villarrica/villarrica4.jpg"],
+  Huerquehue: ["assets/imagenes/Huerquehue/huerquehue.jpg", "assets/imagenes/Huerquehue/huerquehue2.jpg", "assets/imagenes/Huerquehue/huerquehue3.jpg", "assets/imagenes/Huerquehue/huerquehue4.jpg"],
+  Malalcahuello: ["assets/imagenes/Malalcahuello/malalcahuello.jpg", "assets/imagenes/Malalcahuello/malalcahuello2.jpg", "assets/imagenes/Malalcahuello/malalcahuello3.jpg", "assets/imagenes/Malalcahuello/malalcahuello4.jpg"],
+  Nahuelbuta: ["assets/imagenes/Nahuelbuta/nahuelbuta.jpg", "assets/imagenes/Nahuelbuta/nahuelbuta2.jpg", "assets/imagenes/Nahuelbuta/nahuelbuta3.jpg", "assets/imagenes/Nahuelbuta/nahuelbuta4.jpg"],
+  Tolhuaca: ["assets/imagenes/Tolhuaca/tolhuaca.jpg", "assets/imagenes/Tolhuaca/tolhuaca2.jpg", "assets/imagenes/Tolhuaca/tolhuaca3.jpg", "assets/imagenes/Tolhuaca/tolhuaca4.jpg"],
+  Valle_Luna: ["assets/imagenes/Valle_Luna/valle_luna.jpg", "assets/imagenes/Valle_Luna/valle_luna2.jpg", "assets/imagenes/Valle_Luna/valle_luna3.jpg", "assets/imagenes/Valle_Luna/valle_luna4.jpg"],
+  La_Campana: ["assets/imagenes/La_Campana/campana.jpg", "assets/imagenes/La_Campana/campana2.jpg", "assets/imagenes/La_Campana/campana3.jpg", "assets/imagenes/La_Campana/campana4.jpg"],
+  Siete_Tazas: ["assets/imagenes/Siete_Tazas/siete_tazas.jpg", "assets/imagenes/Siete_Tazas/siete_tazas2.jpg", "assets/imagenes/Siete_Tazas/siete_tazas3.jpg", "assets/imagenes/Siete_Tazas/siete_tazas4.jpg"],
+  Petrohue: ["assets/imagenes/Petrohue/petrohue.jpg", "assets/imagenes/Petrohue/petrohue2.jpg", "assets/imagenes/Petrohue/petrohue3.jpg", "assets/imagenes/Petrohue/petrohue4.jpg"],
+  Chiloe: ["assets/imagenes/Chiloe/chiloe.jpg", "assets/imagenes/Chiloe/chiloe2.jpg", "assets/imagenes/Chiloe/chiloe3.jpg", "assets/imagenes/Chiloe/chiloe4.jpg"],
+  Queulat: ["assets/imagenes/Queulat/queulat.jpg", "assets/imagenes/Queulat/queulat2.jpg", "assets/imagenes/Queulat/queulat3.jpg", "assets/imagenes/Queulat/queulat4.jpg"],
+  Torres_Paine: ["assets/imagenes/Torres_Paine/torres_paine.jpg", "assets/imagenes/Torres_Paine/torres_paine2.jpg", "assets/imagenes/Torres_Paine/torres_paine3.jpg", "assets/imagenes/Torres_Paine/torres_paine4.jpg"],
+  Valdivia: ["assets/imagenes/Valdivia/Valdivia.jpg", "assets/imagenes/Valdivia/Valdivia2.jpg", "assets/imagenes/Valdivia/Valdivia3.jpg", "assets/imagenes/Valdivia/Valdivia4.jpg"]
+};
+
 function obtenerImagenesRuta(ruta: RutaItem): string[] {
   const principal = normalizarImagen(ruta.imagen);
-  if (Array.isArray(ruta.imagenes) && ruta.imagenes.length > 0) {
+  if (Array.isArray(ruta.imagenes) && ruta.imagenes.length > 1) {
     return ruta.imagenes.map(normalizarImagen);
+  }
+  const matchCarpeta = principal.match(/assets\/imagenes\/([^/]+)\//);
+  if (matchCarpeta && GALERIAS_POR_CARPETA[matchCarpeta[1]]) {
+    return GALERIAS_POR_CARPETA[matchCarpeta[1]];
   }
   if (GALERIAS_ACTIVIDADES[ruta.id]) {
     return GALERIAS_ACTIVIDADES[ruta.id];
@@ -572,6 +598,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await iniciarCargaRutas();
 });
+
 
 
 
