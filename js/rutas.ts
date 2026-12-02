@@ -420,6 +420,13 @@ function renderizarCatalogo(
     return;
   }
 
+  if (categoriaSeleccionada === "Favoritas") {
+    const panelItinerario = construirPanelItinerario(rutas, () => {
+      if (alCambiarFavorito) alCambiarFavorito();
+    });
+    contenedorLista.appendChild(panelItinerario);
+  }
+
   const favoritosActuales = rutasObtenerFav();
 
   rutas.forEach((ruta, index) => {
@@ -557,5 +564,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await iniciarCargaRutas();
 });
+
 
 

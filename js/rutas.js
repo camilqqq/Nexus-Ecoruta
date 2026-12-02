@@ -342,6 +342,13 @@ function renderizarCatalogo(rutas, alCambiarFavorito) {
         contenedorLista.appendChild(mensaje);
         return;
     }
+    if (categoriaSeleccionada === "Favoritas") {
+        const panelItinerario = construirPanelItinerario(rutas, () => {
+            if (alCambiarFavorito)
+                alCambiarFavorito();
+        });
+        contenedorLista.appendChild(panelItinerario);
+    }
     const favoritosActuales = rutasObtenerFav();
     rutas.forEach((ruta, index) => {
         const esFavorito = favoritosActuales.includes(ruta.id);
