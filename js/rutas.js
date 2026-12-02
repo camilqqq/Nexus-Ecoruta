@@ -199,6 +199,130 @@ function iniciarCarruselTarjeta(contenedor, listaImagenes, cardIdx) {
         }, 3800);
     }, cardIdx * 400);
 }
+function estimarMinutosRuta(ruta) {
+    const txt = normalizarTexto(`${ruta.detalle || ""} ${ruta.nombre || ""}`);
+    if (txt.includes("dia completo"))
+        return 480;
+    const rango = txt.match(/(\d+)\s*-\s*(\d+)\s*hr/);
+    if (rango) {
+        return Math.round(((Number(rango[1]) + Number(rango[2])) / 2) * 60);
+    }
+    const hrsMin = txt.match(/(\d+)\s*hr[s]?\s*(\d+)\s*min/);
+    if (hrsMin) {
+        return Number(hrsMin[1]) * 60 + Number(hrsMin[2]);
+    }
+    const soloHrs = txt.match(/(\d+)\s*hr/);
+    if (soloHrs) {
+        return Number(soloHrs[1]) * 60;
+    }
+    return 90;
+}
+function formatearDuracionTotal(minutos) {
+    const hrs = Math.floor(minutos / 60);
+    const mins = minutos % 60;
+    if (hrs === 0)
+        return `${mins} min`;
+    if (mins === 0)
+        return `${hrs} hr${hrs > 1 ? "s" : ""}`;
+    return `${hrs} hr${hrs > 1 ? "s" : ""} ${mins} min`;
+}
+function construirPanelItinerario(rutasFav, alVaciar) {
+    const panel = document.createElement("section");
+    panel.setAttribute("aria-label", "Planificador de itinerario favorito");
+    panel.style.cssText = [
+        "grid-column: 1 / -1",
+        "background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)",
+        "border: 1.5px solid #bbf7d0",
+        "border-left: 6px solid #2e7d32",
+        "border-radius: 14px",
+        "padding: 1.35rem 1.5rem",
+        "margin-bottom: 0.5rem",
+        "box-shadow: 0 6px 18px rgba(27, 67, 50, 0.07)",
+        "color: #1b4332"
+    ].join(";");
+    const totalMin = rutasFav.reduce((acc, r) => acc + estimarMinutosRuta(r), 0);
+    const categoriasUnicas = Array.from(new Set(rutasFav.map((r) => r.categoria)));
+    const ordenSugerido = rutasFav
+        .map((r, i) => `${i + 1}. ${r.nombre}`)
+        .join("  →  ");
+    const textoWhatsapp = [
+        "🌿 *Mi Itinerario en EcoRuta Temuco*",
+        `📍 ${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} · ⏱️ Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
+        "",
+        ...rutasFav.map((r, idx) => `${idx + 1}. *${r.nombre}* (${r.categoria}) — ${r.ubicacion}`),
+        "",
+        "Planificado en: https://camilqqq.github.io/Nexus-Ecoruta/"
+    ].join("\n");
+    const waShareUrl = `https://wa.me/?text=${encodeURIComponent(textoWhatsapp)}`;
+    panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+      <div>
+        <span style="display:inline-block; background:#dcfce7; color:#166534; font-size:0.75rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:999px; letter-spacing:0.03em; margin-bottom:0.35rem;">
+          PLANIFICADOR DE RECORRIDO
+        </span>
+        <h3 style="margin:0; font-size:1.25rem; color:#14532d;">Tu Itinerario EcoRuta (${rutasFav.length} ${rutasFav.length === 1 ? "parada" : "paradas"})</h3>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <span style="background:#ffffff; border:1px solid #d1fae5; padding:0.4rem 0.8rem; border-radius:10px; font-size:0.88rem; font-weight:600; color:#1b4332;">
+          ⏱️ ~${formatearDuracionTotal(totalMin)}
+        </span>
+        <span style="background:#ffffff; border:1px solid #d1fae5; padding:0.4rem 0.8rem; border-radius:10px; font-size:0.88rem; font-weight:600; color:#1b4332;">
+          🏷️ ${categoriasUnicas.join(" + ")}
+        </span>
+      </div>
+    </div>
+
+    <p style="margin:0 0 1rem 0; font-size:0.93rem; color:#2d3748; background:#ffffff; padding:0.7rem 0.95rem; border-radius:10px; border:1px solid #e2e8f0; line-height:1.5;">
+      <strong>Ruta sugerida:</strong> ${ordenSugerido}
+    </p>
+
+    <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+      <a
+        href="${waShareUrl}"
+        target="_blank"
+        rel="noopener"
+        style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1.1rem; border-radius:9px; background:#2e7d32; color:#ffffff; text-decoration:none; font-weight:700; font-size:0.9rem;"
+      >
+        📲 Compartir itinerario por WhatsApp
+      </a>
+      <button
+        type="button"
+        id="btn-copiar-itinerario"
+        style="padding:0.6rem 1rem; border-radius:9px; border:1px solid #cbd5e0; background:#ffffff; color:#1f2937; font-weight:600; font-size:0.88rem; cursor:pointer;"
+      >
+        📋 Copiar resumen
+      </button>
+      <button
+        type="button"
+        id="btn-limpiar-itinerario"
+        style="padding:0.6rem 0.9rem; border-radius:9px; border:1px solid #fecaca; background:#fff5f5; color:#b91c1c; font-weight:600; font-size:0.85rem; cursor:pointer; margin-left:auto;"
+      >
+        Limpiar lista
+      </button>
+    </div>
+  `;
+    const btnCopiar = panel.querySelector("#btn-copiar-itinerario");
+    if (btnCopiar && navigator.clipboard) {
+        btnCopiar.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(textoWhatsapp.replace(/\*/g, ""));
+                btnCopiar.textContent = "✅ ¡Itinerario copiado!";
+                setTimeout(() => {
+                    btnCopiar.textContent = "📋 Copiar resumen";
+                }, 2200);
+            }
+            catch { }
+        });
+    }
+    const btnLimpiar = panel.querySelector("#btn-limpiar-itinerario");
+    if (btnLimpiar) {
+        btnLimpiar.addEventListener("click", () => {
+            localStorage.setItem(RUTAS_STORAGE_FAV, JSON.stringify([]));
+            alVaciar();
+        });
+    }
+    return panel;
+}
 function renderizarCatalogo(rutas, alCambiarFavorito) {
     const contenedorLista = document.querySelector(".list");
     const contador = document.getElementById("contador-resultados");
