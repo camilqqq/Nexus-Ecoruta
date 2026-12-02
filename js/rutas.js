@@ -231,51 +231,55 @@ function construirPanelItinerario(rutasFav, alVaciar) {
     panel.setAttribute("aria-label", "Planificador de itinerario favorito");
     panel.style.cssText = [
         "grid-column: 1 / -1",
-        "background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)",
-        "border: 1.5px solid #bbf7d0",
-        "border-left: 6px solid #2e7d32",
-        "border-radius: 14px",
+        "background: #ffffff",
+        "border: 1px solid #d8e2dc",
+        "border-left: 5px solid #1b4332",
+        "border-radius: 16px",
         "padding: 1.35rem 1.5rem",
         "margin-bottom: 0.5rem",
-        "box-shadow: 0 6px 18px rgba(27, 67, 50, 0.07)",
+        "box-shadow: 0 4px 14px rgba(27, 67, 50, 0.06)",
         "color: #1b4332"
     ].join(";");
     const totalMin = rutasFav.reduce((acc, r) => acc + estimarMinutosRuta(r), 0);
     const categoriasUnicas = Array.from(new Set(rutasFav.map((r) => r.categoria)));
     const ordenSugerido = rutasFav
         .map((r, i) => `${i + 1}. ${r.nombre}`)
-        .join("  →  ");
+        .join("  \u2192  ");
     const icoHoja = "\u{1F33F}";
     const icoPin = "\u{1F4CD}";
-    const icoReloj = "\u{23F1}\u{FE0F}";
+    const icoReloj = "\u{23F1}";
+    const icoTag = "\u{1F3F7}";
+    const icoMovil = "\u{1F4F2}";
+    const icoNota = "\u{1F4CB}";
+    const icoOk = "\u2705";
     const textoWhatsapp = [
         `${icoHoja} *Mi Itinerario en EcoRuta Temuco*`,
-        `${icoPin} ${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} \u00B7 ${icoReloj} Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
+        `${icoPin} ${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} | ${icoReloj} Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
         "",
         ...rutasFav.map((r, idx) => `${idx + 1}. *${r.nombre}* (${r.categoria}) - ${r.ubicacion}`),
         "",
         "Planificado en: https://camilqqq.github.io/Nexus-Ecoruta/"
     ].join("\n");
-    const waShareUrl = `https://wa.me/?text=${encodeURIComponent(textoWhatsapp)}`;
+    const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoWhatsapp)}`;
     panel.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:0.85rem;">
       <div>
-        <span style="display:inline-block; background:#dcfce7; color:#166534; font-size:0.75rem; font-weight:700; padding:0.2rem 0.65rem; border-radius:999px; letter-spacing:0.03em; margin-bottom:0.35rem;">
+        <span style="display:inline-block; background:#e8f5e9; color:#1b4332; font-size:0.75rem; font-weight:700; padding:0.22rem 0.7rem; border-radius:999px; letter-spacing:0.03em; margin-bottom:0.35rem;">
           PLANIFICADOR DE RECORRIDO
         </span>
-        <h3 style="margin:0; font-size:1.25rem; color:#14532d;">Tu Itinerario EcoRuta (${rutasFav.length} ${rutasFav.length === 1 ? "parada" : "paradas"})</h3>
+        <h3 style="margin:0; font-size:1.22rem; color:#1b4332;">Tu Itinerario EcoRuta (${rutasFav.length} ${rutasFav.length === 1 ? "parada" : "paradas"})</h3>
       </div>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <span style="background:#ffffff; border:1px solid #d1fae5; padding:0.4rem 0.8rem; border-radius:10px; font-size:0.88rem; font-weight:600; color:#1b4332;">
-          ⏱️ ~${formatearDuracionTotal(totalMin)}
+        <span style="background:#f4f7f5; border:1px solid #d8e2dc; padding:0.4rem 0.85rem; border-radius:10px; font-size:0.88rem; font-weight:600; color:#1b4332;">
+          ${icoReloj} ~${formatearDuracionTotal(totalMin)}
         </span>
-        <span style="background:#ffffff; border:1px solid #d1fae5; padding:0.4rem 0.8rem; border-radius:10px; font-size:0.88rem; font-weight:600; color:#1b4332;">
-          🏷️ ${categoriasUnicas.join(" + ")}
+        <span style="background:#f4f7f5; border:1px solid #d8e2dc; padding:0.4rem 0.85rem; border-radius:10px; font-size:0.88rem; font-weight:600; color:#1b4332;">
+          ${icoTag} ${categoriasUnicas.join(" + ")}
         </span>
       </div>
     </div>
 
-    <p style="margin:0 0 1rem 0; font-size:0.93rem; color:#2d3748; background:#ffffff; padding:0.7rem 0.95rem; border-radius:10px; border:1px solid #e2e8f0; line-height:1.5;">
+    <p style="margin:0 0 1rem 0; font-size:0.93rem; color:#2d3748; background:#f8faf9; padding:0.75rem 0.95rem; border-radius:10px; border:1px solid #e2e8f0; line-height:1.5;">
       <strong>Ruta sugerida:</strong> ${ordenSugerido}
     </p>
 
@@ -284,21 +288,21 @@ function construirPanelItinerario(rutasFav, alVaciar) {
         href="${waShareUrl}"
         target="_blank"
         rel="noopener"
-        style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1.1rem; border-radius:9px; background:#2e7d32; color:#ffffff; text-decoration:none; font-weight:700; font-size:0.9rem;"
+        style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.62rem 1.15rem; border-radius:10px; background:#1b4332; color:#ffffff; text-decoration:none; font-weight:700; font-size:0.9rem;"
       >
-        📲 Compartir itinerario por WhatsApp
+        ${icoMovil} Compartir itinerario por WhatsApp
       </a>
       <button
         type="button"
         id="btn-copiar-itinerario"
-        style="padding:0.6rem 1rem; border-radius:9px; border:1px solid #cbd5e0; background:#ffffff; color:#1f2937; font-weight:600; font-size:0.88rem; cursor:pointer;"
+        style="padding:0.62rem 1rem; border-radius:10px; border:1px solid #cbd5e0; background:#ffffff; color:#1f2937; font-weight:600; font-size:0.88rem; cursor:pointer;"
       >
-        📋 Copiar resumen
+        ${icoNota} Copiar resumen
       </button>
       <button
         type="button"
         id="btn-limpiar-itinerario"
-        style="padding:0.6rem 0.9rem; border-radius:9px; border:1px solid #fecaca; background:#fff5f5; color:#b91c1c; font-weight:600; font-size:0.85rem; cursor:pointer; margin-left:auto;"
+        style="padding:0.62rem 0.95rem; border-radius:10px; border:1px solid #e2e8f0; background:#f8fafc; color:#4a5568; font-weight:600; font-size:0.85rem; cursor:pointer; margin-left:auto;"
       >
         Limpiar lista
       </button>
@@ -309,9 +313,9 @@ function construirPanelItinerario(rutasFav, alVaciar) {
         btnCopiar.addEventListener("click", async () => {
             try {
                 await navigator.clipboard.writeText(textoWhatsapp.replace(/\*/g, ""));
-                btnCopiar.textContent = "✅ ¡Itinerario copiado!";
+                btnCopiar.textContent = `${icoOk} Itinerario copiado`;
                 setTimeout(() => {
-                    btnCopiar.textContent = "📋 Copiar resumen";
+                    btnCopiar.textContent = `${icoNota} Copiar resumen`;
                 }, 2200);
             }
             catch { }
