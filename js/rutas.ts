@@ -1,5 +1,4 @@
-const API_LOCAL_URL: string = "data/rutas.json";
-const API_BACKEND_URL: string = "data/rutas.json";
+﻿const API_LOCAL_URL: string = "data/rutas.json";
 const RUTAS_STORAGE_FAV: string = "ecoruta_favoritos";
 const STORAGE_FILTRO_CAT: string = "ecoruta_filtro_categoria";
 const STORAGE_FILTRO_BUSQ: string = "ecoruta_filtro_busqueda";
@@ -147,12 +146,6 @@ async function obtenerRutasDesdeAPI(): Promise<ResultadoCargaRutas> {
     }
   } catch {}
 
-  try {
-    const respBack = await fetch(API_BACKEND_URL);
-    if (respBack.ok) {
-      rutasBackend = (await respBack.json()) as RutaItem[];
-    }
-  } catch {}
 
   if (rutasLocales.length === 0 && rutasBackend.length === 0) {
     return {
@@ -430,3 +423,4 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await iniciarCargaRutas();
 });
+

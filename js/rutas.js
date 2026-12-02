@@ -1,12 +1,10 @@
 "use strict";
 const API_LOCAL_URL = "data/rutas.json";
-const API_BACKEND_URL = "data/rutas.json";
 const RUTAS_STORAGE_FAV = "ecoruta_favoritos";
 const STORAGE_FILTRO_CAT = "ecoruta_filtro_categoria";
 const STORAGE_FILTRO_BUSQ = "ecoruta_filtro_busqueda";
 let rutasCargadas = [];
 let categoriaSeleccionada = sessionStorage.getItem(STORAGE_FILTRO_CAT) || "Todas";
-
 const GALERIAS_ACTIVIDADES = {
     1: [
         "assets/imagenes/Sendero/sendero.jpg",
@@ -27,9 +25,8 @@ const GALERIAS_ACTIVIDADES = {
         "assets/imagenes/Feria/feria4.jpg"
     ]
 };
-
 function normalizarTexto(texto) {
-    return String(texto || "")
+    return texto
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
@@ -41,29 +38,37 @@ function normalizarImagen(rutaImg) {
         return rutaImg.replace("../", "");
     return rutaImg;
 }
-// --- Gestión de Favoritos por usuario / visitante ---
-function rutasObtenerFav() {
-    if (window.EcoRutaSesion && typeof window.EcoRutaSesion.obtenerFavoritosUsuario === "function") {
-        return window.EcoRutaSesion.obtenerFavoritosUsuario();
+function obtenerImagenesRuta(ruta) {
+    const principal = normalizarImagen(ruta.imagen);
+    if (Array.isArray(ruta.imagenes) && ruta.imagenes.length > 0) {
+        return ruta.imagenes.map(normalizarImagen);
     }
+    if (GALERIAS_ACTIVIDADES[ruta.id]) {
+        return GALERIAS_ACTIVIDADES[ruta.id];
+    }
+    return [principal];
+}
+// --- Gestión de Favoritos (LocalStorage) ---
+function rutasObtenerFav() {
     try {
         const raw = localStorage.getItem(RUTAS_STORAGE_FAV);
         if (!raw)
             return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "number") : [];
+        return Array.isArray(parsed)
+            ? parsed.filter((id) => typeof id === "number")
+            : [];
     }
     catch {
         return [];
     }
 }
 function rutasAlternarFav(id) {
-    if (window.EcoRutaSesion && typeof window.EcoRutaSesion.alternarFavoritoUsuario === "function") {
-        return window.EcoRutaSesion.alternarFavoritoUsuario(id);
-    }
     const favoritos = rutasObtenerFav();
     const existe = favoritos.includes(id);
-    const actualizados = existe ? favoritos.filter((item) => item !== id) : [...favoritos, id];
+    const actualizados = existe
+        ? favoritos.filter((item) => item !== id)
+        : [...favoritos, id];
     localStorage.setItem(RUTAS_STORAGE_FAV, JSON.stringify(actualizados));
     return !existe;
 }
@@ -105,75 +110,76 @@ async function obtenerRutasDesdeAPI() {
     try {
         const respLocal = await fetch(API_LOCAL_URL);
         if (respLocal.ok) {
-            rutasLocales = await respLocal.json();
-        }
-    }
-    catch { }
-    try {
-        const respBack = await fetch(API_BACKEND_URL);
-        if (respBack.ok) {
-            rutasBackend = await respBack.json();
+            rutasLocales = (await respLocal.json());
         }
     }
     catch { }
     if (rutasLocales.length === 0 && rutasBackend.length === 0) {
-        return { ok: false, datos: [], error: "No se pudo conectar con el catálogo local ni con la base de datos." };
+        return {
+            ok: false,
+            datos: [],
+            error: "No se pudo conectar con el catálogo local ni con la base de datos."
+        };
     }
     const nombresBackend = new Set(rutasBackend.map((r) => r.nombre.toLowerCase()));
     const localesSinDuplicar = rutasLocales.filter((r) => !nombresBackend.has(r.nombre.toLowerCase()));
-    return { ok: true, datos: [...rutasBackend, ...localesSinDuplicar] };
+    return {
+        ok: true,
+        datos: [...rutasBackend, ...localesSinDuplicar]
+    };
 }
 function filtrarRutas(rutas, categoria, terminoBusqueda) {
     const termino = normalizarTexto(terminoBusqueda.trim());
     const favoritos = rutasObtenerFav();
     return rutas.filter((ruta) => {
         const coincideCat = categoria === "Todas" ||
-            (categoria === "Favoritas" ? favoritos.includes(ruta.id) : ruta.categoria === categoria);
-        const textoCompleto = normalizarTexto(`${ruta.nombre} ${ruta.categoria} ${ruta.ubicacion} ${ruta.detalle || ""} ${ruta.dificultad || ""} ${ruta.emprendimiento_nombre || ""}`);
+            (categoria === "Favoritas"
+                ? favoritos.includes(ruta.id)
+                : ruta.categoria === categoria);
+        const textoCompleto = normalizarTexto(`${ruta.nombre} ${ruta.categoria} ${ruta.ubicacion} ${ruta.detalle} ${ruta.dificultad} ${ruta.emprendimiento_nombre || ""}`);
         const coincideTexto = !termino || textoCompleto.includes(termino);
         return coincideCat && coincideTexto;
     });
 }
-function iniciarCarruselTarjeta(contenedor, cardIdx, rutaId) {
+function iniciarCarruselTarjeta(contenedor, listaImagenes, cardIdx) {
     const imgPrincipal = contenedor.querySelector("img");
     if (!imgPrincipal)
         return;
-    const srcOriginal = imgPrincipal.getAttribute("src") || "";
-    const tieneGaleriaReal = Array.isArray(GALERIAS_ACTIVIDADES[rutaId]);
-    const rutas = tieneGaleriaReal
-        ? [...GALERIAS_ACTIVIDADES[rutaId]]
-        : [srcOriginal, srcOriginal, srcOriginal, srcOriginal];
-    if (rutas[0] !== srcOriginal) {
-        rutas[0] = srcOriginal;
-    }
     imgPrincipal.classList.add("activa");
+    if (!Array.isArray(listaImagenes) || listaImagenes.length <= 1) {
+        return;
+    }
     const imagenes = [imgPrincipal];
     const dotsBox = document.createElement("div");
     dotsBox.className = "carrusel-dots";
-    const encuadres = ["left center", "right center", "center top"];
-    rutas.forEach((ruta, idx) => {
+    listaImagenes.forEach((rutaImg, idx) => {
         if (idx > 0) {
             const img = document.createElement("img");
-            img.src = ruta;
+            img.src = rutaImg;
             img.alt = `${imgPrincipal.alt} (${idx + 1})`;
             img.loading = "lazy";
-            img.decoding = "async";
-            if (!tieneGaleriaReal) {
-                img.style.objectPosition = encuadres[idx - 1] || "center center";
-            }
             img.onerror = function () {
                 this.onerror = null;
-                this.src = srcOriginal;
+                this.src = imgPrincipal.src;
             };
             contenedor.appendChild(img);
             imagenes.push(img);
         }
         const dot = document.createElement("span");
+        dot.setAttribute("role", "button");
+        dot.setAttribute("tabindex", "0");
+        dot.setAttribute("aria-label", `Ver imagen ${idx + 1}`);
         if (idx === 0)
             dot.classList.add("activa");
         dot.addEventListener("click", (e) => {
             e.preventDefault();
             cambiarSlide(idx);
+        });
+        dot.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                cambiarSlide(idx);
+            }
         });
         dotsBox.appendChild(dot);
     });
@@ -219,18 +225,25 @@ function renderizarCatalogo(rutas, alCambiarFavorito) {
         article.className = "activity";
         article.setAttribute("data-categoria", ruta.categoria);
         article.setAttribute("data-dificultad", ruta.dificultad);
-        const imgSrc = normalizarImagen(ruta.imagen);
+        const imagenesRuta = obtenerImagenesRuta(ruta);
+        const imgSrc = imagenesRuta[0];
         const empTag = ruta.emprendimiento_nombre ? ` • ${ruta.emprendimiento_nombre}` : "";
-        const actualizadoTxt = ruta.actualizado ? `Actualizado: ${ruta.actualizado}` : `Dificultad: ${ruta.dificultad}`;
+        const actualizadoTxt = ruta.actualizado
+            ? `Actualizado: ${ruta.actualizado}`
+            : `Dificultad: ${ruta.dificultad}`;
         const fichaHref = `paginas/Actividad.html?id=${ruta.id}`;
         const waHref = ruta.whatsapp_url ||
             `https://wa.me/${ruta.whatsapp || "56912345678"}?text=${encodeURIComponent(`Hola, vengo desde EcoRuta Temuco y me interesa consultar por "${ruta.nombre}".`)}`;
         article.innerHTML = `
       <div class="image">
-        <img src="${imgSrc}" alt="${ruta.alt || ruta.nombre}" width="400" height="250" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='assets/imagenes/Sendero/sendero.jpg';" />
-        <button type="button" class="btn-favorito ${esFavorito ? "activo" : ""}" data-id="${ruta.id}" aria-pressed="${esFavorito}" aria-label="${esFavorito ? "Quitar de favoritos" : "Guardar en favoritos"}: ${ruta.nombre}" style="position: absolute; top: 10px; left: 10px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid ${esFavorito ? "#feb2b2" : "rgba(0,0,0,0.12)"}; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.18);">
-          ${esFavorito ? "❤️" : "🤍"}
-        </button>
+        <img
+          src="${imgSrc}"
+          alt="${ruta.alt || ruta.nombre}"
+          width="400"
+          height="250"
+          ${index < 3 ? 'fetchpriority="high"' : 'loading="lazy"'}
+          onerror="this.onerror=null;this.src='assets/imagenes/Sendero/sendero.jpg';"
+        />
       </div>
       <div class="info">
         <div class="activity-header">
@@ -240,26 +253,36 @@ function renderizarCatalogo(rutas, alCambiarFavorito) {
           </div>
           <small>${actualizadoTxt}</small>
         </div>
-        <p>${ruta.detalle || ""}</p>
+        <p>${ruta.detalle}</p>
         <div class="buttons">
           <a href="${fichaHref}" class="primary" aria-label="Ver ficha detallada de ${ruta.nombre}">Ver ficha</a>
           <a href="${waHref}" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp sobre ${ruta.nombre}">Contactar</a>
+          <button
+            type="button"
+            class="btn-favorito ${esFavorito ? "activo" : ""}"
+            data-id="${ruta.id}"
+            aria-pressed="${esFavorito}"
+            aria-label="${esFavorito ? "Quitar de favoritos" : "Guardar en favoritos"}: ${ruta.nombre}"
+            style="padding: 0.5rem 0.85rem; border-radius: 8px; border: 1px solid ${esFavorito ? "#e53e3e" : "#cbd5e0"}; background: ${esFavorito ? "#fff5f5" : "#fff"}; color: ${esFavorito ? "#c53030" : "#2d3748"}; font-weight: 600; cursor: pointer;"
+          >
+            ${esFavorito ? "❤ Guardado" : "🤍 Favorito"}
+          </button>
         </div>
       </div>
     `;
         contenedorLista.appendChild(article);
         const btnFav = article.querySelector(".btn-favorito");
         if (btnFav) {
-            btnFav.addEventListener("click", (e) => {
-                e.stopPropagation();
+            btnFav.addEventListener("click", () => {
                 rutasAlternarFav(ruta.id);
                 if (alCambiarFavorito)
                     alCambiarFavorito();
             });
         }
         const boxImg = article.querySelector(".image");
-        if (boxImg)
-            iniciarCarruselTarjeta(boxImg, index, ruta.id);
+        if (boxImg) {
+            iniciarCarruselTarjeta(boxImg, imagenesRuta, index);
+        }
     });
 }
 document.addEventListener("DOMContentLoaded", async () => {
@@ -273,12 +296,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     botones.forEach((boton) => {
         const cat = boton.getAttribute("data-categoria") || "Todas";
-        if (cat === categoriaSeleccionada) {
-            boton.classList.add("active");
-        }
-        else {
-            boton.classList.remove("active");
-        }
+        const esActiva = cat === categoriaSeleccionada;
+        boton.classList.toggle("active", esActiva);
+        boton.setAttribute("aria-pressed", String(esActiva));
     });
     const actualizarVista = () => {
         const texto = buscador ? buscador.value : "";
@@ -287,11 +307,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         const filtradas = filtrarRutas(rutasCargadas, categoriaSeleccionada, texto);
         renderizarCatalogo(filtradas, actualizarVista);
     };
-    window.addEventListener("ecoruta:sesion-cambiada", () => {
-        if (rutasCargadas.length > 0) {
-            actualizarVista();
-        }
-    });
     const iniciarCargaRutas = async () => {
         mostrarEstadoCarga(contenedorLista, contador);
         const resultado = await obtenerRutasDesdeAPI();
@@ -304,8 +319,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
     botones.forEach((boton) => {
         boton.addEventListener("click", () => {
-            botones.forEach((b) => b.classList.remove("active"));
+            botones.forEach((b) => {
+                b.classList.remove("active");
+                b.setAttribute("aria-pressed", "false");
+            });
             boton.classList.add("active");
+            boton.setAttribute("aria-pressed", "true");
             categoriaSeleccionada = boton.getAttribute("data-categoria") || "Todas";
             actualizarVista();
         });
