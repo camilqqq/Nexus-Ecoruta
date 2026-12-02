@@ -245,11 +245,14 @@ function construirPanelItinerario(rutasFav, alVaciar) {
     const ordenSugerido = rutasFav
         .map((r, i) => `${i + 1}. ${r.nombre}`)
         .join("  →  ");
+    const icoHoja = "\u{1F33F}";
+    const icoPin = "\u{1F4CD}";
+    const icoReloj = "\u{23F1}\u{FE0F}";
     const textoWhatsapp = [
-        "🌿 *Mi Itinerario en EcoRuta Temuco*",
-        `📍 ${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} · ⏱️ Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
+        `${icoHoja} *Mi Itinerario en EcoRuta Temuco*`,
+        `${icoPin} ${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} \u00B7 ${icoReloj} Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
         "",
-        ...rutasFav.map((r, idx) => `${idx + 1}. *${r.nombre}* (${r.categoria}) — ${r.ubicacion}`),
+        ...rutasFav.map((r, idx) => `${idx + 1}. *${r.nombre}* (${r.categoria}) - ${r.ubicacion}`),
         "",
         "Planificado en: https://camilqqq.github.io/Nexus-Ecoruta/"
     ].join("\n");
