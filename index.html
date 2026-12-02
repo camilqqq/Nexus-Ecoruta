@@ -140,7 +140,7 @@
           <option value="en">🇬🇧 English</option>
         </select>
         <select id="theme-selector" aria-label="Seleccionar modo de visualización">
-          <option value="normal">☀️ Normal</option>
+          <option value="claro">☀️ Claro</option>
           <option value="dark">🌙 Oscuro</option>
           <option value="colorblind">👁️ Daltónico</option>
         </select>
@@ -236,7 +236,7 @@
       // --- Selector de Tema (Normal, Oscuro, Daltónico) ---
       const themeSelector = document.getElementById("theme-selector");
       if (themeSelector) {
-        const savedTheme = localStorage.getItem("selectedTheme") || "normal";
+        const savedTheme = localStorage.getItem("selectedTheme") || "claro";
         themeSelector.value = savedTheme;
         applyTheme(savedTheme);
         themeSelector.addEventListener("change", (e) => {
