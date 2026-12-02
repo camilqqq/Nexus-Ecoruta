@@ -65,3 +65,15 @@
 - Se registra la necesidad de verificar el funcionamiento de la API climática y los enlaces de navegación hacia la vista de contacto.
 - Se inicia la reorganización del backlog tras el ajuste de integrantes del equipo, priorizando las historias relacionadas con TypeScript, el consumo de API de clima y los criterios de aceptación para el despliegue en GitHub Pages.
 - La tarea de reorganización del backlog y aprobación del Sprint 2 (tarjeta #70) queda en proceso, pendiente de revisión y confirmación por parte del equipo y del Product Owner.
+
+- ## 02-12-2026 (Revisión y seguimiento del Sprint 3)
+
+
+- Se prioriza la integración de rutas y actividades, procurando mantener consistencia entre los datos entregados por la API, las interfaces TypeScript y la información que se muestra en las vistas del proyecto.
+- Se considera importante validar la navegación hacia el panel de Administración y la diferenciación visual entre rutas y actividades mediante etiquetas, para facilitar la comprensión y administración del contenido.
+- Se solicita mantener evidencia de las pruebas de calidad, especialmente los resultados de Google Lighthouse, las validaciones W3C y las revisiones de accesibilidad.
+- Se revisan las funcionalidades de persistencia de favoritos, filtros y búsquedas, verificando que la información se conserve correctamente al navegar entre el catálogo y las fichas de actividades.
+- Se mantienen como puntos de seguimiento las mejoras de accesibilidad y SEO, la sincronización de archivos TypeScript y JavaScript, la optimización de carga del carrusel y las pruebas de usabilidad.
+- Se destaca la necesidad de comprobar las funcionalidades de seguridad, gestión de cookies, inicio de sesión y registro de turistas mediante pruebas funcionales.
+- Se mantiene en seguimiento el desarrollo de itinerarios personalizados y su integración con herramientas de mapas.
+- Se acuerda continuar actualizando el tablero Trello y el backlog del Sprint 3 de acuerdo con el avance real, dejando claramente identificadas las tareas completadas, en proceso y pendientes
