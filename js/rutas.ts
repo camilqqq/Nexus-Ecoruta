@@ -321,8 +321,8 @@ function construirPanelItinerario(
   const icoOk = "\u2705";
 
   const textoWhatsapp = [
-    `${icoHoja} *Mi Itinerario en EcoRuta Temuco*`,
-    `${icoPin} ${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} | ${icoReloj} Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
+    `*Mi Itinerario en EcoRuta Temuco*`,
+    `${rutasFav.length} parada${rutasFav.length > 1 ? "s" : ""} | Tiempo estimado: ${formatearDuracionTotal(totalMin)}`,
     "",
     ...rutasFav.map(
       (r, idx) => `${idx + 1}. *${r.nombre}* (${r.categoria}) - ${r.ubicacion}`
