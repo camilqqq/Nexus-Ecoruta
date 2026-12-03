@@ -193,49 +193,49 @@
       </div>
     </section>
 
-    <!-- BLOQUE DE CLIMA EN VIVO INTEGRADO (SIEMPRE VISIBLE Y SIN ESPERA AL CAMBIAR CIUDAD) -->
-    <div style="max-width: 1100px; margin: 2rem auto 1rem auto; padding: 0 1rem;">
+    <!-- BLOQUE DE CLIMA EN VIVO INTEGRADO (ANCHO COMPLETO IGUAL QUE CONTÁCTANOS) -->
+    <div style="max-width: 1180px; margin: 28px auto 12px; width: 100%;">
       <div id="clima-info" style="width: 100%;">
-        <section aria-label="Clima en vivo La Araucanía" style="background:#ffffff;border:1px solid #d8e2dc;border-radius:16px;padding:22px 26px;box-shadow:0 4px 14px rgba(0,0,0,0.04);min-height:225px;box-sizing:border-box;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;">
+        <section aria-label="Clima en vivo La Araucanía" style="width:100%;background:#ffffff;border:1px solid #d8e2dc;border-radius:16px;padding:24px 28px;box-shadow:0 4px 14px rgba(0,0,0,0.04);min-height:230px;box-sizing:border-box;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;">
             <div>
-              <span style="display:inline-block;background:#e8f5e9;color:#1b4332;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;">● CLIMA EN VIVO • LA ARAUCANÍA</span>
-              <h2 id="clima-titulo" style="margin:6px 0 2px;color:#1b4332;font-size:1.4rem;">Temuco</h2>
-              <p id="clima-subtitulo" style="margin:0;color:#4b5563;font-size:0.92rem;">Parque Ñielol / Isla Cautín</p>
+              <span style="display:inline-block;background:#e8f5e9;color:#1b4332;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.4px;">● CLIMA EN VIVO • LA ARAUCANÍA</span>
+              <h2 id="clima-titulo" style="margin:8px 0 4px;color:#1b4332;font-size:1.45rem;">Temuco</h2>
+              <p id="clima-subtitulo" style="margin:0;color:#4b5563;font-size:0.95rem;">Parque Ñielol / Isla Cautín</p>
             </div>
-            <div id="clima-botones" style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" data-ciudad="temuco" aria-pressed="true" style="padding:6px 14px;border-radius:999px;border:1px solid #1b4332;background:#1b4332;color:#ffffff;font-weight:600;cursor:pointer;">Temuco</button>
-              <button type="button" data-ciudad="pucon" aria-pressed="false" style="padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Pucón</button>
-              <button type="button" data-ciudad="melipeuco" aria-pressed="false" style="padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Melipeuco</button>
-              <button type="button" data-ciudad="curacautin" aria-pressed="false" style="padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Curacautín</button>
+            <div id="clima-botones" style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" data-ciudad="temuco" aria-pressed="true" style="padding:8px 16px;border-radius:999px;border:1px solid #1b4332;background:#1b4332;color:#ffffff;font-weight:600;cursor:pointer;">Temuco</button>
+              <button type="button" data-ciudad="pucon" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Pucón</button>
+              <button type="button" data-ciudad="melipeuco" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Melipeuco</button>
+              <button type="button" data-ciudad="curacautin" aria-pressed="false" style="padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Curacautín</button>
             </div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:12px;border-top:1px solid #eef2f0;">
-            <div>
-              <div id="clima-principal" style="font-size:2rem;font-weight:800;color:#1b4332;">☀️ 22°C <span style="font-size:1rem;font-weight:500;color:#475569;">Despejado</span></div>
-              <p id="clima-detalles" style="margin:6px 0 0;color:#475569;font-size:0.92rem;">Sensación 22°C · 💧 57% · 💨 10 km/h</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-top:16px;border-top:1px solid #eef2f0;">
+            <div style="flex: 1 1 260px;">
+              <div id="clima-principal" style="font-size:2.2rem;font-weight:800;color:#1b4332;">☀️ 22°C <span style="font-size:1.05rem;font-weight:500;color:#475569;">Despejado</span></div>
+              <p id="clima-detalles" style="margin:6px 0 0;color:#475569;font-size:0.95rem;">Sensación 22°C · 💧 57% · 💨 10 km/h</p>
             </div>
-            <div id="clima-dias" style="display:flex;gap:10px;flex-wrap:wrap;">
-              <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
-                <div style="font-size:0.85rem;color:#475569;font-weight:600;">Jue 3</div>
-                <div style="font-size:1.3rem;margin:4px 0;">☀️</div>
-                <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">31° <span style="color:#64748b;font-weight:400;">/ 11°</span></div>
+            <div id="clima-dias" style="display:flex;gap:12px;flex: 1 1 360px;">
+              <div style="flex:1;background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;text-align:center;">
+                <div style="font-size:0.88rem;color:#475569;font-weight:600;">Jue 3</div>
+                <div style="font-size:1.4rem;margin:4px 0;">☀️</div>
+                <div style="font-size:0.95rem;font-weight:700;color:#1b4332;">31° <span style="color:#64748b;font-weight:400;">/ 11°</span></div>
               </div>
-              <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
-                <div style="font-size:0.85rem;color:#475569;font-weight:600;">Vie 4</div>
-                <div style="font-size:1.3rem;margin:4px 0;">☁️</div>
-                <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">29° <span style="color:#64748b;font-weight:400;">/ 15°</span></div>
+              <div style="flex:1;background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;text-align:center;">
+                <div style="font-size:0.88rem;color:#475569;font-weight:600;">Vie 4</div>
+                <div style="font-size:1.4rem;margin:4px 0;">☁️</div>
+                <div style="font-size:0.95rem;font-weight:700;color:#1b4332;">29° <span style="color:#64748b;font-weight:400;">/ 15°</span></div>
               </div>
-              <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
-                <div style="font-size:0.85rem;color:#475569;font-weight:600;">Sáb 5</div>
-                <div style="font-size:1.3rem;margin:4px 0;">⛈️</div>
-                <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">22° <span style="color:#64748b;font-weight:400;">/ 14°</span></div>
+              <div style="flex:1;background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;text-align:center;">
+                <div style="font-size:0.88rem;color:#475569;font-weight:600;">Sáb 5</div>
+                <div style="font-size:1.4rem;margin:4px 0;">⛈️</div>
+                <div style="font-size:0.95rem;font-weight:700;color:#1b4332;">22° <span style="color:#64748b;font-weight:400;">/ 14°</span></div>
               </div>
             </div>
           </div>
 
-          <p id="clima-recomendacion" style="margin:14px 0 0;padding:10px 14px;background:#f0fdf4;border-radius:10px;color:#166534;font-size:0.92rem;min-height:42px;box-sizing:border-box;">
+          <p id="clima-recomendacion" style="margin:16px 0 0;padding:12px 16px;background:#f0fdf4;border-radius:10px;color:#166534;font-size:0.95rem;min-height:44px;box-sizing:border-box;">
             🥾 <strong>Recomendación de ruta:</strong> Ideal para senderismo y miradores. Usa bloqueador solar.
           </p>
         </section>
@@ -254,7 +254,7 @@
         <a href="mailto:nexus.ecoruta@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#f8faf9;border:1px solid #d8e2dc;border-radius:10px;color:#1b4332;font-weight:600;text-decoration:none;">
           ✉️ nexus.ecoruta@gmail.com
         </a>
-        <a href="https://wa.me/569676782" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1b4332;color:#ffffff;border-radius:10px;font-weight:600;text-decoration:none;">
+        <a href="https://wa.me/56967676782" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1b4332;color:#ffffff;border-radius:10px;font-weight:600;text-decoration:none;">
           📱 +56 9 6767 6782
         </a>
       </div>
@@ -369,16 +369,16 @@
 
         document.getElementById("clima-titulo").textContent = d.nombre;
         document.getElementById("clima-subtitulo").textContent = d.subtitulo;
-        document.getElementById("clima-principal").innerHTML = `${d.icono} ${d.temp}°C <span style="font-size:1rem;font-weight:500;color:#475569;">${d.estado}</span>`;
+        document.getElementById("clima-principal").innerHTML = `${d.icono} ${d.temp}°C <span style="font-size:1.05rem;font-weight:500;color:#475569;">${d.estado}</span>`;
         document.getElementById("clima-detalles").textContent = `Sensación ${d.sensacion}°C · 💧 ${d.humedad}% · 💨 ${d.viento} km/h`;
         document.getElementById("clima-recomendacion").innerHTML = `🥾 <strong>Recomendación de ruta:</strong> ${d.recomendacion}`;
         document.getElementById("clima-dias").innerHTML = d.dias
           .map(
             (dia) => `
-            <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
-              <div style="font-size:0.85rem;color:#475569;font-weight:600;">${dia.dia}</div>
-              <div style="font-size:1.3rem;margin:4px 0;">${dia.icono}</div>
-              <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">${dia.max}° <span style="color:#64748b;font-weight:400;">/ ${dia.min}°</span></div>
+            <div style="flex:1;background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;text-align:center;">
+              <div style="font-size:0.88rem;color:#475569;font-weight:600;">${dia.dia}</div>
+              <div style="font-size:1.4rem;margin:4px 0;">${dia.icono}</div>
+              <div style="font-size:0.95rem;font-weight:700;color:#1b4332;">${dia.max}° <span style="color:#64748b;font-weight:400;">/ ${dia.min}°</span></div>
             </div>`
           )
           .join("");
