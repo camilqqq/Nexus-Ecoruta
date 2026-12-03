@@ -1,12 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nexus Ecoruta - Plataforma de turismo sustentable en La Araucanía. Explora senderos, ferias agroecológicas, cultura local y arma tu itinerario." />
   <title>Nexus Ecoruta - Turismo Sustentable</title>
   <link rel="stylesheet" href="css/index.css" />
   <link rel="preload" as="image" href="assets/imagenes/Sendero/sendero.jpg" fetchpriority="high" />
-  <link rel="preload" as="fetch" href="data/rutas.json" crossorigin />
+  <link rel="preload" as="fetch" href="data/rutas.json" crossorigin="anonymous" />
   <style>
     .activity .image {
       position: relative;
@@ -62,6 +63,16 @@
       border-radius: 999px;
     }
 
+    /* Evita saltos verticales (CLS = 0) en el catálogo y en el widget del clima */
+    .list {
+      min-height: 420px;
+    }
+
+    #clima-info {
+      min-height: 230px;
+      contain: layout;
+    }
+
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
@@ -89,8 +100,6 @@
       font-weight: 700;
     }
   </style>
-  <link rel="preload" href="data/rutas.json" as="fetch" crossorigin="anonymous" />
-  <link rel="preload" href="assets/imagenes/Sendero/sendero.jpg" as="image" fetchpriority="high" />
 </head>
 <body>
   <!-- Aviso de Cookies arriba en flujo normal (no tapa botones ni tarjetas) -->
@@ -176,7 +185,7 @@
     <section class="activities">
       <div class="section-title">
         <h2 data-i18n="section.destacadas">Actividades destacadas</h2>
-        <span id="contador-resultados">18 resultados</span>
+        <span id="contador-resultados">10 resultados</span>
       </div>
 
       <div class="list">
@@ -189,7 +198,6 @@
     </div>
   </main>
 
-  
   <section class="contacto-footer-box" aria-labelledby="titulo-contactanos" style="max-width:1180px;margin:28px auto 12px;padding:24px 28px;background:#ffffff;border:1px solid #d8e2dc;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,0.04);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
       <div>
@@ -201,12 +209,13 @@
         <a href="mailto:nexus.ecoruta@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#f8faf9;border:1px solid #d8e2dc;border-radius:10px;color:#1b4332;font-weight:600;text-decoration:none;">
           ✉️ nexus.ecoruta@gmail.com
         </a>
-        <a href="https://wa.me/569676782" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1b4332;color:#ffffff;border-radius:10px;font-weight:600;text-decoration:none;">
+        <a href="https://wa.me/56967676782" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1b4332;color:#ffffff;border-radius:10px;font-weight:600;text-decoration:none;">
           📱 +56 9 6767 6782
         </a>
       </div>
     </div>
   </section>
+
   <footer>
     <span data-i18n="footer.text">EcoRuta Temuco • Información local y accesible</span>
     <div>
@@ -233,12 +242,12 @@
         });
       }
 
-      // --- Selector de Tema (Normal, Oscuro, Daltónico) ---
+      // --- Selector de Tema (Claro, Oscuro, Daltónico) ---
       const themeSelector = document.getElementById("theme-selector");
       if (themeSelector) {
         const savedTheme = localStorage.getItem("selectedTheme") || "claro";
-        themeSelector.value = savedTheme;
-        applyTheme(savedTheme);
+        themeSelector.value = savedTheme === "normal" ? "claro" : savedTheme;
+        applyTheme(themeSelector.value);
         themeSelector.addEventListener("change", (e) => {
           const selectedTheme = e.target.value;
           localStorage.setItem("selectedTheme", selectedTheme);
@@ -247,7 +256,7 @@
       }
 
       function applyTheme(theme) {
-        if (theme === "normal") {
+        if (theme === "claro" || theme === "normal") {
           document.documentElement.removeAttribute("data-theme");
         } else {
           document.documentElement.setAttribute("data-theme", theme);
@@ -357,6 +366,3 @@
   </script>
 </body>
 </html>
-
-
-
