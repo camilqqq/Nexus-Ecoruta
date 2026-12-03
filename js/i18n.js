@@ -121,6 +121,8 @@ const DICCIONARIO_EN = [
 
 DICCIONARIO_EN.sort((a, b) => b[0].length - a[0].length);
 
+let traduciendoDetalle = false;
+
 function traducirCadena(texto) {
   let out = texto;
   for (const [es, en] of DICCIONARIO_EN) {
@@ -129,6 +131,48 @@ function traducirCadena(texto) {
     }
   }
   return out;
+}
+
+async function traducirTextosFaltantesEnDetalle() {
+  const lang = localStorage.getItem("selectedLang") || "es";
+  if (lang !== "en" || traduciendoDetalle) return;
+
+  const contenedor = document.getElementById("detalle-actividad");
+  if (!contenedor) return;
+
+  traduciendoDetalle = true;
+  try {
+    const elementos = contenedor.querySelectorAll("p, li, h1, h2, h3, h4, span, strong, button");
+    for (const el of elementos) {
+      if (el.children.length > 0) continue;
+      if (el.dataset.traducidoEn === "1") continue;
+
+      const texto = el.textContent.trim();
+      if (!texto || texto.length < 4) continue;
+
+      const local = traducirCadena(texto);
+      if (local !== texto) {
+        el.textContent = local;
+        el.dataset.traducidoEn = "1";
+        continue;
+      }
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q=${encodeURIComponent(texto)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const traduccion = data[0].map((parte) => parte[0]).join("");
+        if (traduccion) {
+          el.textContent = traduccion;
+          el.dataset.traducidoEn = "1";
+        }
+      } catch (e) {
+        // Si falla la red, mantiene el texto sin romper la página
+      }
+    }
+  } finally {
+    traduciendoDetalle = false;
+  }
 }
 
 function traducirPaginaCompleta() {
@@ -161,6 +205,8 @@ function traducirPaginaCompleta() {
     const tr = traducirCadena(orig);
     if (tr !== orig) n.nodeValue = tr;
   }
+
+  traducirTextosFaltantesEnDetalle();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
