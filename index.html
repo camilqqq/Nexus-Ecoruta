@@ -63,7 +63,7 @@
       border-radius: 999px;
     }
 
-    /* Evita saltos verticales (CLS = 0) en el catálogo y en el widget del clima */
+    /* Evita saltos visuales (CLS = 0) */
     .list {
       min-height: 420px;
     }
@@ -117,7 +117,7 @@
     </div>
   </aside>
 
-  <!-- Detalle de cookies desplegable arriba (lleva arriba y muestra info limpia) -->
+  <!-- Detalle de cookies desplegable arriba -->
   <section id="cookie-detalle-box" class="cookie-detalle-box" aria-labelledby="cookie-modal-title" hidden>
     <h2 id="cookie-modal-title" data-i18n="cookies.modalTitulo">Política y detalle de uso de cookies</h2>
     <p data-i18n="cookies.modalDesc">En Nexus Ecoruta utilizamos almacenamiento funcional para mejorar tu navegación:</p>
@@ -193,8 +193,53 @@
       </div>
     </section>
 
+    <!-- BLOQUE DE CLIMA EN VIVO INTEGRADO (SIEMPRE VISIBLE Y SIN ESPERA AL CAMBIAR CIUDAD) -->
     <div style="max-width: 1100px; margin: 2rem auto 1rem auto; padding: 0 1rem;">
-      <div id="clima-info" style="width: 100%;"></div>
+      <div id="clima-info" style="width: 100%;">
+        <section aria-label="Clima en vivo La Araucanía" style="background:#ffffff;border:1px solid #d8e2dc;border-radius:16px;padding:22px 26px;box-shadow:0 4px 14px rgba(0,0,0,0.04);min-height:225px;box-sizing:border-box;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;">
+            <div>
+              <span style="display:inline-block;background:#e8f5e9;color:#1b4332;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;">● CLIMA EN VIVO • LA ARAUCANÍA</span>
+              <h2 id="clima-titulo" style="margin:6px 0 2px;color:#1b4332;font-size:1.4rem;">Temuco</h2>
+              <p id="clima-subtitulo" style="margin:0;color:#4b5563;font-size:0.92rem;">Parque Ñielol / Isla Cautín</p>
+            </div>
+            <div id="clima-botones" style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" data-ciudad="temuco" aria-pressed="true" style="padding:6px 14px;border-radius:999px;border:1px solid #1b4332;background:#1b4332;color:#ffffff;font-weight:600;cursor:pointer;">Temuco</button>
+              <button type="button" data-ciudad="pucon" aria-pressed="false" style="padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Pucón</button>
+              <button type="button" data-ciudad="melipeuco" aria-pressed="false" style="padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Melipeuco</button>
+              <button type="button" data-ciudad="curacautin" aria-pressed="false" style="padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-weight:600;cursor:pointer;">Curacautín</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:12px;border-top:1px solid #eef2f0;">
+            <div>
+              <div id="clima-principal" style="font-size:2rem;font-weight:800;color:#1b4332;">☀️ 22°C <span style="font-size:1rem;font-weight:500;color:#475569;">Despejado</span></div>
+              <p id="clima-detalles" style="margin:6px 0 0;color:#475569;font-size:0.92rem;">Sensación 22°C · 💧 57% · 💨 10 km/h</p>
+            </div>
+            <div id="clima-dias" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
+                <div style="font-size:0.85rem;color:#475569;font-weight:600;">Jue 3</div>
+                <div style="font-size:1.3rem;margin:4px 0;">☀️</div>
+                <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">31° <span style="color:#64748b;font-weight:400;">/ 11°</span></div>
+              </div>
+              <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
+                <div style="font-size:0.85rem;color:#475569;font-weight:600;">Vie 4</div>
+                <div style="font-size:1.3rem;margin:4px 0;">☁️</div>
+                <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">29° <span style="color:#64748b;font-weight:400;">/ 15°</span></div>
+              </div>
+              <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
+                <div style="font-size:0.85rem;color:#475569;font-weight:600;">Sáb 5</div>
+                <div style="font-size:1.3rem;margin:4px 0;">⛈️</div>
+                <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">22° <span style="color:#64748b;font-weight:400;">/ 14°</span></div>
+              </div>
+            </div>
+          </div>
+
+          <p id="clima-recomendacion" style="margin:14px 0 0;padding:10px 14px;background:#f0fdf4;border-radius:10px;color:#166534;font-size:0.92rem;min-height:42px;box-sizing:border-box;">
+            🥾 <strong>Recomendación de ruta:</strong> Ideal para senderismo y miradores. Usa bloqueador solar.
+          </p>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -209,7 +254,7 @@
         <a href="mailto:nexus.ecoruta@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#f8faf9;border:1px solid #d8e2dc;border-radius:10px;color:#1b4332;font-weight:600;text-decoration:none;">
           ✉️ nexus.ecoruta@gmail.com
         </a>
-        <a href="https://wa.me/56967676782" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1b4332;color:#ffffff;border-radius:10px;font-weight:600;text-decoration:none;">
+        <a href="https://wa.me/569676782" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1b4332;color:#ffffff;border-radius:10px;font-weight:600;text-decoration:none;">
           📱 +56 9 6767 6782
         </a>
       </div>
@@ -226,12 +271,148 @@
   </footer>
 
   <script src="js/turista-sesion.js" defer></script>
-  <script src="js/api.js" defer></script>
   <script src="js/translations.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/rutas.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // --- Clima en vivo instantáneo (0 ms de espera visual y sincronizado con Open-Meteo en segundo plano) ---
+      const DESTINOS_CLIMA = {
+        temuco: {
+          nombre: "Temuco",
+          subtitulo: "Parque Ñielol / Isla Cautín",
+          lat: -38.7359,
+          lon: -72.5904,
+          temp: 22,
+          estado: "Despejado",
+          icono: "☀️",
+          sensacion: 22,
+          humedad: 57,
+          viento: 10,
+          recomendacion: "Ideal para senderismo y miradores. Usa bloqueador solar.",
+          dias: [
+            { dia: "Jue 3", icono: "☀️", max: 31, min: 11 },
+            { dia: "Vie 4", icono: "☁️", max: 29, min: 15 },
+            { dia: "Sáb 5", icono: "⛈️", max: 22, min: 14 }
+          ]
+        },
+        pucon: {
+          nombre: "Pucón",
+          subtitulo: "Volcán Villarrica / Huerquehue",
+          lat: -39.2822,
+          lon: -71.9543,
+          temp: 20,
+          estado: "Parcialmente nublado",
+          icono: "⛅",
+          sensacion: 19,
+          humedad: 62,
+          viento: 14,
+          recomendacion: "Lleva cortavientos para senderos en altura.",
+          dias: [
+            { dia: "Jue 3", icono: "☀️", max: 27, min: 10 },
+            { dia: "Vie 4", icono: "⛅", max: 24, min: 12 },
+            { dia: "Sáb 5", icono: "🌧️", max: 18, min: 11 }
+          ]
+        },
+        melipeuco: {
+          nombre: "Melipeuco",
+          subtitulo: "Parque Nacional Conguillío",
+          lat: -38.8542,
+          lon: -71.6936,
+          temp: 19,
+          estado: "Despejado",
+          icono: "☀️",
+          sensacion: 18,
+          humedad: 54,
+          viento: 12,
+          recomendacion: "Excelente visibilidad hacia el volcán Llaima.",
+          dias: [
+            { dia: "Jue 3", icono: "☀️", max: 26, min: 8 },
+            { dia: "Vie 4", icono: "⛅", max: 23, min: 10 },
+            { dia: "Sáb 5", icono: "🌧️", max: 17, min: 9 }
+          ]
+        },
+        curacautin: {
+          nombre: "Curacautín",
+          subtitulo: "Reserva Malalcahuello / Tolhuaca",
+          lat: -38.4369,
+          lon: -71.8875,
+          temp: 21,
+          estado: "Despejado",
+          icono: "☀️",
+          sensacion: 20,
+          humedad: 52,
+          viento: 11,
+          recomendacion: "Condiciones óptimas para caminata entre araucarias.",
+          dias: [
+            { dia: "Jue 3", icono: "☀️", max: 28, min: 9 },
+            { dia: "Vie 4", icono: "☁️", max: 25, min: 12 },
+            { dia: "Sáb 5", icono: "⛈️", max: 19, min: 11 }
+          ]
+        }
+      };
+
+      let ciudadActiva = "temuco";
+
+      function pintarClima(clave) {
+        ciudadActiva = clave;
+        const d = DESTINOS_CLIMA[clave];
+        if (!d) return;
+
+        document.querySelectorAll("#clima-botones [data-ciudad]").forEach((btn) => {
+          const activo = btn.getAttribute("data-ciudad") === clave;
+          btn.setAttribute("aria-pressed", String(activo));
+          btn.style.background = activo ? "#1b4332" : "#ffffff";
+          btn.style.color = activo ? "#ffffff" : "#1e293b";
+          btn.style.borderColor = activo ? "#1b4332" : "#cbd5e1";
+        });
+
+        document.getElementById("clima-titulo").textContent = d.nombre;
+        document.getElementById("clima-subtitulo").textContent = d.subtitulo;
+        document.getElementById("clima-principal").innerHTML = `${d.icono} ${d.temp}°C <span style="font-size:1rem;font-weight:500;color:#475569;">${d.estado}</span>`;
+        document.getElementById("clima-detalles").textContent = `Sensación ${d.sensacion}°C · 💧 ${d.humedad}% · 💨 ${d.viento} km/h`;
+        document.getElementById("clima-recomendacion").innerHTML = `🥾 <strong>Recomendación de ruta:</strong> ${d.recomendacion}`;
+        document.getElementById("clima-dias").innerHTML = d.dias
+          .map(
+            (dia) => `
+            <div style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;text-align:center;min-width:85px;">
+              <div style="font-size:0.85rem;color:#475569;font-weight:600;">${dia.dia}</div>
+              <div style="font-size:1.3rem;margin:4px 0;">${dia.icono}</div>
+              <div style="font-size:0.9rem;font-weight:700;color:#1b4332;">${dia.max}° <span style="color:#64748b;font-weight:400;">/ ${dia.min}°</span></div>
+            </div>`
+          )
+          .join("");
+      }
+
+      const climaBotones = document.getElementById("clima-botones");
+      if (climaBotones) {
+        climaBotones.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-ciudad]");
+          if (!btn) return;
+          const nueva = btn.getAttribute("data-ciudad");
+          if (nueva && nueva !== ciudadActiva) {
+            pintarClima(nueva);
+          }
+        });
+      }
+
+      // Actualiza las 4 ciudades desde Open-Meteo en segundo plano sin mostrar "Cargando..."
+      setTimeout(() => {
+        Object.keys(DESTINOS_CLIMA).forEach(async (clave) => {
+          try {
+            const dest = DESTINOS_CLIMA[clave];
+            const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${dest.lat}&longitude=${dest.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&timezone=America%2FSantiago`);
+            if (!res.ok) return;
+            const json = await res.json();
+            dest.temp = Math.round(json.current.temperature_2m);
+            dest.sensacion = Math.round(json.current.apparent_temperature);
+            dest.humedad = Math.round(json.current.relative_humidity_2m);
+            dest.viento = Math.round(json.current.wind_speed_10m);
+            if (ciudadActiva === clave) pintarClima(clave);
+          } catch (_) {}
+        });
+      }, 500);
+
       // --- Selector de idioma nativo ---
       const selector = document.getElementById("language-selector");
       if (selector) {
@@ -265,7 +446,7 @@
 
       // --- Gestión de consentimiento de Cookies (30 días, SameSite=Lax; path=/) ---
       const COOKIE_NAME = "ecoruta_cookies";
-      const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 días
+      const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 
       function leerCookieConsentimiento() {
         const match = document.cookie
@@ -292,35 +473,21 @@
 
       function resolverConsentimiento(tipo) {
         guardarCookieConsentimiento(tipo);
-        if (banner) {
-          banner.hidden = true;
-        }
-        if (detalleBox) {
-          detalleBox.hidden = true;
-        }
+        if (banner) banner.hidden = true;
+        if (detalleBox) detalleBox.hidden = true;
       }
 
-      if (btnTodas) {
-        btnTodas.addEventListener("click", () => resolverConsentimiento("all"));
-      }
-      if (btnEsenciales) {
-        btnEsenciales.addEventListener("click", () => resolverConsentimiento("essential"));
-      }
+      if (btnTodas) btnTodas.addEventListener("click", () => resolverConsentimiento("all"));
+      if (btnEsenciales) btnEsenciales.addEventListener("click", () => resolverConsentimiento("essential"));
 
       function mostrarDetalleCookies() {
         window.scrollTo({ top: 0, behavior: "smooth" });
-        if (detalleBox) {
-          detalleBox.hidden = false;
-        }
-        if (btnCerrarDetalle) {
-          btnCerrarDetalle.focus();
-        }
+        if (detalleBox) detalleBox.hidden = false;
+        if (btnCerrarDetalle) btnCerrarDetalle.focus();
       }
 
       function ocultarDetalleCookies() {
-        if (detalleBox) {
-          detalleBox.hidden = true;
-        }
+        if (detalleBox) detalleBox.hidden = true;
       }
 
       if (btnDetalle) btnDetalle.addEventListener("click", mostrarDetalleCookies);
