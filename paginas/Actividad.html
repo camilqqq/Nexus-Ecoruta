@@ -45,7 +45,7 @@
           <option value="en">🇬🇧 English</option>
         </select>
         <select id="theme-selector" aria-label="Seleccionar modo de visualización" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--surface); color: var(--text-dark); font-weight: 600; cursor: pointer;">
-          <option value="normal">☀️ Normal</option>
+          <option value="claro">☀️ Claro</option>
           <option value="dark">🌙 Oscuro</option>
           <option value="colorblind">👁️ Daltónico</option>
         </select>
@@ -75,47 +75,57 @@
   <script type="module" src="../js/actividad.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Ordenado de frases más largas a más cortas para evitar reemplazos parciales
       const TEXTOS_EN = [
-        ["← Volver al catálogo", "← Back to catalog"],
         ["Cargando información de la actividad...", "Loading activity information..."],
-        ["Sendero Ñielol", "Ñielol Trail"],
+        ["← Volver al catálogo", "← Back to catalog"],
+        ["Hermoso sendero natural rodeado de flora y fauna nativa de la Región de La Araucanía. Ideal para caminatas familiares y observación de aves.", "Beautiful natural trail surrounded by native flora and fauna of the Araucanía Region. Ideal for family walks and birdwatching."],
+        ["Apto para personas con movilidad reducida en tramos iniciales.", "Accessible for people with reduced mobility in initial sections."],
+        ["Registro en portería e inicio de caminata.", "Check-in at the entrance gate and start of the hike."],
+        ["Llegada al Mirador Agua Santa.", "Arrival at Agua Santa Viewpoint."],
+        ["Retorno por el sendero los Patagua.", "Return along the Los Patagua trail."],
+        ["(haz clic en cada marcador para ver su nombre)", "(click on each marker to see its name)"],
+        ["Destinos e hitos", "Landmarks and points"],
+        ["Miradores e hitos", "Viewpoints and landmarks"],
+        ["Inicio del recorrido", "Start of the route"],
+        ["Destino / Retorno", "Destination / Return"],
+        ["Ruta y Mapa GPS Satelital", "Route and Satellite GPS Map"],
+        ["Itinerario sugerido", "Suggested itinerary"],
+        ["Horarios de atención", "Opening hours"],
+        ["Schedules de atención", "Opening hours"],
+        ["Guardar en favoritos", "Save to favorites"],
+        ["Guardar en Favorites", "Save to favorites"],
+        ["Guardado en favoritos", "Saved to favorites"],
+        ["Guardado en Favorites", "Saved to favorites"],
         ["Museo Regional de La Araucanía", "Regional Museum of La Araucanía"],
-        ["Feria Agroecológica", "Agroecological Fair"],
-        ["Parque Isla Cautín", "Isla Cautín Park"],
         ["Parque Nacional Conguillío", "Conguillío National Park"],
         ["Parque Nacional Villarrica", "Villarrica National Park"],
         ["Parque Nacional Huerquehue", "Huerquehue National Park"],
         ["Reserva Nacional Malalcahuello", "Malalcahuello National Reserve"],
         ["Parque Nacional Nahuelbuta", "Nahuelbuta National Park"],
         ["Parque Nacional Tolhuaca", "Tolhuaca National Park"],
+        ["Feria Agroecológica", "Agroecological Fair"],
+        ["Parque Isla Cautín", "Isla Cautín Park"],
+        ["Sendero Ñielol", "Ñielol Trail"],
+        ["Martes a Domingo:", "Tuesday to Sunday:"],
+        ["Martes a Domingo", "Tuesday to Sunday"],
+        ["Accesibilidad", "Accessibility"],
         ["Naturaleza", "Nature"],
         ["Cultura", "Culture"],
         ["Gastronomía", "Gastronomy"],
-        ["Actualizado:", "Updated:"],
+        ["Distancia:", "Distance:"],
+        ["Desnivel:", "Elevation gain:"],
         ["Duración:", "Duration:"],
-        ["Duración", "Duration"],
         ["Dificultad:", "Difficulty:"],
-        ["Dificultad", "Difficulty"],
         ["Ubicación:", "Location:"],
-        ["Ubicación", "Location"],
         ["Horario:", "Schedule:"],
-        ["Horario", "Schedule"],
         ["Moderada", "Moderate"],
         ["Fácil", "Easy"],
         ["Difícil", "Hard"],
         ["Día completo", "Full day"],
-        ["Martes a Domingo · Entrada liberada", "Tuesday to Sunday · Free admission"],
-        ["Productos locales y orgánicos • Acceso libre", "Local and organic products • Free access"],
+        ["Puntos:", "Points:"],
+        ["RUTA", "ROUTE"],
         ["Contactar emprendedor", "Contact provider"],
-        ["Contactar por WhatsApp", "Contact via WhatsApp"],
-        ["Contactar", "Contact"],
-        ["Guardar en favoritos", "Save to favorites"],
-        ["Guardado en favoritos", "Saved to favorites"],
-        ["Favorito", "Favorite"],
-        ["Guardado", "Saved"],
-        ["Descripción", "Description"],
-        ["Recomendaciones", "Recommendations"],
-        ["Qué llevar", "What to bring"],
         ["Actividad no encontrada", "Activity not found"]
       ];
 
@@ -145,7 +155,11 @@
 
       const selector = document.getElementById("language-selector");
       if (selector) {
-        selector.value = localStorage.getItem("selectedLang") || "es";
+        const currentLang = localStorage.getItem("selectedLang") || "es";
+        selector.value = currentLang;
+        if (typeof changeLanguage === "function") {
+          changeLanguage(currentLang);
+        }
         selector.addEventListener("change", (e) => {
           localStorage.setItem("selectedLang", e.target.value);
           if (e.target.value === "es") {
@@ -159,11 +173,13 @@
         });
       }
 
+      // --- Selector de Tema compatible con "claro", "normal", "dark" y "colorblind" ---
       const themeSelector = document.getElementById("theme-selector");
       if (themeSelector) {
-        const savedTheme = localStorage.getItem("selectedTheme") || "normal";
-        themeSelector.value = savedTheme;
-        applyTheme(savedTheme);
+        const rawTheme = localStorage.getItem("selectedTheme") || "claro";
+        const normalizedTheme = (rawTheme === "normal" || rawTheme === "claro") ? "claro" : rawTheme;
+        themeSelector.value = normalizedTheme;
+        applyTheme(normalizedTheme);
         themeSelector.addEventListener("change", (e) => {
           const selectedTheme = e.target.value;
           localStorage.setItem("selectedTheme", selectedTheme);
@@ -172,7 +188,7 @@
       }
 
       function applyTheme(theme) {
-        if (theme === "normal") {
+        if (theme === "claro" || theme === "normal") {
           document.documentElement.removeAttribute("data-theme");
         } else {
           document.documentElement.setAttribute("data-theme", theme);
@@ -181,7 +197,7 @@
 
       const detalleContenedor = document.getElementById("detalle-actividad");
       if (detalleContenedor) {
-        const habilitarTecladoDots = () => {
+        const procesarDetalle = () => {
           traducirDetalleDinamico();
           const dots = detalleContenedor.querySelectorAll(".carrusel-dots span");
           dots.forEach((dot, idx) => {
@@ -199,8 +215,8 @@
           });
         };
 
-        habilitarTecladoDots();
-        const observer = new MutationObserver(habilitarTecladoDots);
+        procesarDetalle();
+        const observer = new MutationObserver(procesarDetalle);
         observer.observe(detalleContenedor, { childList: true, subtree: true });
       }
     });
